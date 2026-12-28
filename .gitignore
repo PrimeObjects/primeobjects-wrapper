@@ -1,0 +1,9 @@
+# Every app in this folder is its own git repository, with its own remote: this repository does not track them.
+Lumirit/
+wrightery/
+.DS_Store
+# pnpm's package store (a cache), created when pnpm installs from here.
+.pnpm-store/
+# Work folders for sessions in any app here (temp files, outputs to keep): never part of this repository.
+_temp/
+_output/
