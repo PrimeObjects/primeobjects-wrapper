@@ -9,6 +9,18 @@ Read [Shared UI decisions](../../wrightery/components/UI.md) in the components c
 opening its editor. **Create** inside a form can collect fields in a dialog and create on confirmation.
 The guide also covers button sizes, audio controls and editing shared agents.
 
+Use the shared [list navigation](../../wrightery/components/UI.md#returning-to-a-list) for record links.
+Back shows the original list with its search, layout and scroll position intact. Reopening the same record
+shows the existing form and page. Opening another replaces the previous editor.
+Use this behavior on every navigation item whose rows or cards open a record. Choosing the
+same navigation item from a detail also returns to its list. Public and organization libraries
+use the same behavior for published pieces and search hits in chapters. Settings opens a dialog
+and Garbage bin actions run directly on the list.
+
+The signed-in frame retains each visited menu list and its latest editor in memory. Returning via the
+menu shows that list with its filters and scroll position. Refresh, a new session or switching accounts
+can replace this state. Loading bars and retry messages use the normal page gutters below Back.
+
 ## Navigation
 
 The shared frame selects **Public Navigation** for guests and **Role Navigation** for members.

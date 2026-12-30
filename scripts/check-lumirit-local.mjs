@@ -50,6 +50,9 @@ await Promise.all([
     if (!worker.apiVersion || manifest.dependencies['@wrightery/api'] !== 'file:vendor/wrightery-api-'+worker.apiVersion+'.tgz') {
       throw Error('Worker '+worker.instanceId+' runs API '+worker.apiVersion+' and differs from Premium. Rebuild with wrightery/worker/run-dev.sh.')
     }
+    if (!types.includes('http.social.topic')) {
+      throw Error('Find ideas requires http.social.topic. Check SOCIAL_CRAWL_API_KEY and the HTTP pack in the development worker, then reload it.')
+    }
     return live && ready && ['system.echo.run','platform.agent.run','rag.document.index'].every(t=>types.includes(t))
   })),
   check('Lumirit 3018',()=>probe('http://localhost:3018/',async res=>(await res.text()).includes('Lumirit'))),

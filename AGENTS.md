@@ -1,3 +1,9 @@
+# Lumirit agents
+
+Whenever you change a live dev or production agent listed in [lumirit/agents](lumirit/agents/README.md), update that agent’s documentation there in the same task. Follow the [agent maintenance rules](lumirit/agents/CLAUDE.md), even when making the change through the app or API.
+
+After changing an agent in dev, remind the user to apply the change to production if they accept it. Name the agent and the specific change. Keep production unchanged until authorized.
+
 # Wrightery Task Worker in development
 
 Use the Mac's `wrightery/worker/run-dev.sh` for the single shared development worker. Keep the boat.dev `wrightery-worker-dev` service and its old review containers stopped. Production uses the separate `wrightery-worker-prod` container on boat.dev.
