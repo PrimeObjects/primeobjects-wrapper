@@ -1,5 +1,5 @@
 // Read-only local probes. No cookies, API keys, environment dumps or redirects.
-import { realpath, access } from 'node:fs/promises'
+import { realpath, access, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 
@@ -42,7 +42,14 @@ await Promise.all([
   check('Platform 3006',()=>probe('http://localhost:3006/api/version',hasVersion)),
   check('Premium API 3102',()=>probe('http://127.0.0.1:3102/api/version',hasVersion)),
   check('Wrightery Task Worker 3011 and job registration',()=>probe('http://127.0.0.1:3011/readyz',async res=>{
-    const {live,ready,types}=await res.json()
+    const {live,ready,types,worker,devLeaseActive}=await res.json()
+    const manifest=JSON.parse(await readFile(resolve(root,'wrightery/premium/package.json'),'utf8'))
+    if (!devLeaseActive || !worker?.instanceId || !types.includes('http.video.render')) {
+      throw Error('Shared development requires a guarded Wrightery Task Worker with video support. Check wrightery/worker/run-dev.sh.')
+    }
+    if (!worker.apiVersion || manifest.dependencies['@wrightery/api'] !== 'file:vendor/wrightery-api-'+worker.apiVersion+'.tgz') {
+      throw Error('Worker '+worker.instanceId+' runs API '+worker.apiVersion+' and differs from Premium. Rebuild with wrightery/worker/run-dev.sh.')
+    }
     return live && ready && ['system.echo.run','platform.agent.run','rag.document.index'].every(t=>types.includes(t))
   })),
   check('Lumirit 3018',()=>probe('http://localhost:3018/',async res=>(await res.text()).includes('Lumirit'))),
