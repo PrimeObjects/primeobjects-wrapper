@@ -1,0 +1,9 @@
+{
+  "python.terminal.useEnvFile": true,
+  "python.analysis.exclude": [
+    "lumirit/mobile-app/ios/Pods",
+    "wrightery/platform/var/artifacts",
+    "**/vendor/components",
+    "**/vendor/vector-store"
+  ]
+}
