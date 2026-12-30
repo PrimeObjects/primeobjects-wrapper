@@ -86,7 +86,9 @@ The old Platform is frozen. Follow section 4 for a change that requires API work
 - **Shared buttons and record forms** (Gary, 2026-12-28). Read [Shared UI decisions](SHARED-DESIGN.md#record-forms)
   before changing list creation or form actions. Use `HeaderButton` for toolbar actions such as Context, Publish
   and Delete. In form bodies use the shared `Button` from `@wrightery/components/ui` at the `sm` size of Record
-  and Upload audio. Keep sizing and appearance in the components repo so fixes apply across apps.
+  and Upload audio. **Hard rule.** Every labelled form action needs a visible outline or solid fill before
+  hover or focus. Never use `ghost` or plain text. Remove and delete actions use `secondary` with `tone="danger"`.
+  Keep sizing and appearance in the components repo so fixes apply across apps.
 
 - **Review UI consistency in context.** Compare related controls side by side and check typography, alignment,
   padding, icon size and stroke weight, corner radius, and theme colors. The Snapshot menu uses the Work type
