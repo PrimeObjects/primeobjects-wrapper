@@ -10,6 +10,8 @@ The existing `wrightery/platform` checkout is a temporary exception. [Track its 
 
 [Start and check Lumirit locally](docs/LOCAL-DEVELOPMENT.md)
 
+[Video production, previews and cost checks · 视频制作路线与验收](lumirit/web-app/docs/creator-reference/VIDEO-WORKFLOWS.zh-CN.md)
+
 ## Web apps
 
 | To find | Read |
