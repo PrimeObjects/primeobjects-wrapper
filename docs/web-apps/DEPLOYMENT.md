@@ -71,6 +71,7 @@ Retirement of these resources requires a separate decision.
 | Legacy Platform, where required | 3006 | Run separately in its own checkout |
 | Premium API | 3102 | `./run-dev.sh` in Premium |
 | Wrightery, Pennkin, Lumirit | 3010, 3014, 3018 respectively | `./run-dev.sh` in the selected web app |
+| Lumirit compiled local preview | 3019 | `./run-prod.sh` in Lumirit, or `./run-prod.sh --no-build` to reuse a compiled build with the same development services |
 
 Read `devApis` in the app’s `package.json` for its dependencies. Start those APIs separately.
 The app launcher checks them and manages only its own process. Use development credentials and

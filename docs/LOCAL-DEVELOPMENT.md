@@ -31,6 +31,10 @@ Run the check again. Sign in with a development account at [Members](http://loca
 
 For worker logs, run ./run-dev.sh --logs in wrightery/worker. Use ./run-dev.sh --stop there to stop it. Use --no-build only to reuse an unchanged local worker image. The container reaches Platform through host.docker.internal on port 3006. Run just one consumer instance for this development setup. Keep long tasks in the worker. A healthy worker alone does not enable paid video rendering. Check the video job configuration, API compatibility and credit budget before a provider test.
 
+## Compiled Lumirit preview
+
+From the Lumirit web app checkout, run `./run-prod.sh` and open [Works on port 3019](http://localhost:3019/home). The script builds the app with optimizations and serves it on localhost with the same development APIs, credentials and worker. It can run alongside the hot-reloading 3018 server. Stop with Ctrl+C and use `./run-prod.sh --no-build` to reuse that build. Rebuild after changes. The workspace health check continues to check the development server on 3018.
+
 ## Retiring Platform
 
 The current startup sequence includes the legacy Platform while we migrate its remaining responsibilities. Build new features in the maintained services. Moving the checkout outside this workspace and shutting down the service are separate steps.
